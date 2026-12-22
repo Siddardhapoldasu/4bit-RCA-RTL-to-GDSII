@@ -39,8 +39,7 @@ The design contains four cascaded full-adder stages. Each stage adds one bit fro
 - 77 tap cells inserted during the PDN stage
 - Standard-cell placement completed with zero placement failures
 - Global and detailed routing completed
-- GDSII stream-out completed
-- Final layout file: `rca4.gds`
+- GDSII stream-out completed in the CHIPCRAFT workspace
 
 ## Repository contents
 
@@ -48,8 +47,6 @@ The design contains four cascaded full-adder stages. Each stage adds one bit fro
 |---|---|
 | `4bit_rtl.v` | Verilog RTL for the full adder and 4-bit RCA |
 | `4bitr_tb.v` | Functional simulation testbench |
-| `rca4.blif` | Yosys-generated Boolean netlist |
-| `rca4.gds` | GDSII layout artifact already present in this repository |
 | `constraints/constraint.sdc` | Virtual-clock I/O timing constraints for the combinational design |
 | `scripts/floorplan.tcl` | OpenROAD floorplanning script |
 | `scripts/placement.tcl` | I/O pin and standard-cell placement script |
@@ -58,7 +55,7 @@ The design contains four cascaded full-adder stages. Each stage adds one bit fro
 | `docs/flow-and-results.md` | Completed flow stages and checkpoint summary |
 | `docs/verification-status.md` | DRC/LVS status and outstanding checks |
 
-The root-level `rca4.def` is retained from an earlier flow iteration and is **not** the final SKY130HD routed DEF checkpoint. The final routed DEF from the CHIPCRAFT workspace is named `rca4_routed.def`.
+The legacy OSU018/Qflow BLIF, DEF and GDS outputs have been removed. The newly generated SKY130HD GDSII file is `rca4.gds` in the CHIPCRAFT workspace and should be added to this repository as `results/gds/rca4.gds`.
 
 ## Verification status
 
