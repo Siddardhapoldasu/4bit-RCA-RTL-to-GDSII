@@ -42,15 +42,23 @@ The design contains four cascaded full-adder stages. Each stage adds one bit fro
 - GDSII stream-out completed
 - Final layout file: `rca4.gds`
 
-## Repository files
+## Repository contents
 
-| File | Description |
+| Path | Description |
 |---|---|
 | `4bit_rtl.v` | Verilog RTL for the full adder and 4-bit RCA |
 | `4bitr_tb.v` | Functional simulation testbench |
 | `rca4.blif` | Yosys-generated Boolean netlist |
-| `rca4.gds` | SKY130HD GDSII layout |
-| `rca4.def` | DEF artifact retained from an earlier flow iteration; it is not the final SKY130HD routed DEF checkpoint |
+| `rca4.gds` | GDSII layout artifact already present in this repository |
+| `constraints/constraint.sdc` | Virtual-clock I/O timing constraints for the combinational design |
+| `scripts/floorplan.tcl` | OpenROAD floorplanning script |
+| `scripts/placement.tcl` | I/O pin and standard-cell placement script |
+| `scripts/pdn.tcl` | Tap-cell insertion and PDN script |
+| `scripts/routing.tcl` | Global and detailed routing script |
+| `docs/flow-and-results.md` | Completed flow stages and checkpoint summary |
+| `docs/verification-status.md` | DRC/LVS status and outstanding checks |
+
+The root-level `rca4.def` is retained from an earlier flow iteration and is **not** the final SKY130HD routed DEF checkpoint. The final routed DEF from the CHIPCRAFT workspace is named `rca4_routed.def`.
 
 ## Verification status
 
@@ -77,6 +85,6 @@ To view the generated waveform (when enabled), open the VCD file with GTKWave:
 gtkwave rca4.vcd
 ```
 
-## Notes
+## Reproducibility note
 
-The physical-design Tcl scripts and detailed checkpoint files can be added alongside this repository as they are exported from the CHIPCRAFT workspace. The generated GDSII is already included in this repository.
+The Tcl scripts use the installed SKY130HD platform path and expect the workspace structure shown in `docs/flow-and-results.md`. Export `PROJECT` and `PLATFORM` before invoking OpenROAD. The scripts are flow-stage examples based on the completed CHIPCRAFT run; they are not a substitute for a full PDK signoff flow.
